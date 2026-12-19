@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- Source of og-card.png (1200x630). review/render_check.py exports the PNG from this file. -->
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap");
+    text { font-family: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif; }
+  </style>
+  <defs>
+    <clipPath id="frame"><rect x="864" y="183" width="264" height="264" rx="12"/></clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <text x="72" y="216" font-size="64" font-weight="600" letter-spacing="-1.6" fill="#111827">Bakbergen Ryskulov</text>
+  <text x="74" y="270" font-size="28" fill="#646d7a">Research Lead at Multiverse Computing · Spain</text>
+  <line x1="74" y1="314.5" x2="792" y2="314.5" stroke="#e5e8ed" stroke-width="1" shape-rendering="crispEdges"/>
+  <text x="74" y="366" font-size="26" fill="#333a45">Multilingual foundation models, post-training,</text>
+  <text x="74" y="404" font-size="26" fill="#333a45">large-scale evaluation, and Physical AI.</text>
+  <text x="74" y="490" font-size="24" fill="#1d5bbf">Work · Writing · Preprints</text>
+  <image href="portrait.webp" x="864" y="183" width="264" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#frame)"/>
+  <rect x="864.5" y="183.5" width="263" height="263" rx="12" fill="none" stroke="#e5e8ed"/>
+</svg>

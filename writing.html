@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing · Bakbergen Ryskulov</title>
+  <meta name="description" content="Technical posts written with colleagues at Multiverse Computing: Ash on edge hardware, the model factory, Quantization-Aware Healing, and efficient distillation.">
+  <meta name="author" content="Bakbergen Ryskulov">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://bryskulov.github.io/writing.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bakbergen Ryskulov">
+  <meta property="og:title" content="Writing · Bakbergen Ryskulov">
+  <meta property="og:description" content="Technical posts written with colleagues at Multiverse Computing: Ash on edge hardware, the model factory, Quantization-Aware Healing, and efficient distillation.">
+  <meta property="og:url" content="https://bryskulov.github.io/writing.html">
+  <meta property="og:image" content="https://bryskulov.github.io/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bakbergen Ryskulov, Research Lead at Multiverse Computing">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <!-- Light by default; apply a saved "dark" choice before the first paint. -->
+  <script>try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=JetBrains+Mono&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <nav aria-label="Primary">
+    <a class="brand" href="index.html">Bakbergen Ryskulov</a>
+    <div class="menu">
+      <a href="index.html">About</a>
+      <a href="work.html">Work</a>
+      <a href="writing.html" aria-current="page">Writing</a>
+      <a href="publications.html">Preprints</a>
+    </div>
+    <button id="theme" type="button" hidden>Dark</button>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <header class="page-head">
+    <h1>Writing</h1>
+    <p class="lede">Technical posts written together with colleagues at Multiverse Computing.</p>
+  </header>
+
+  <section class="sec" aria-label="Posts">
+    <ul class="rows" id="posts">
+      <li>
+        <p class="when"><time datetime="2026-12-15">2026-12-15</time></p>
+        <div>
+          <h3><a href="https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm">Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation</a></h3>
+          <p class="note">Hugging Face · with Antonio Tiene, Ander Alvarez Sanz, Alessandro Genuardi, Oliver Wirjadi</p>
+          <p>The team's demonstration of a fine-tuned model on two SO-101 tasks learned in simulation, run from the Jetson on board.</p>
+        </div>
+      </li>
+      <li>
+        <p class="when"><time datetime="2026-12-04">2026-12-04</time></p>
+        <div>
+          <h3><a href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model">Ash: a leading Physical AI model built for the edge</a></h3>
+          <p class="note">Hugging Face · with Antonio Tiene, Ander Alvarez Sanz, Alessandro Genuardi, Oliver Wirjadi</p>
+          <p>Two compact robotics models, with benchmark results and per-decision latency from an H200 down to a Raspberry Pi 5.</p>
+        </div>
+      </li>
+      <li>
+        <p class="when"><time datetime="2026-11">2026-11</time></p>
+        <div>
+          <h3><a href="https://multiversecomputing.com/model-factory">Automating the experiment cycle: inside our model factory</a></h3>
+          <p class="note">Multiverse Computing · with Diogo Andrade, Jose Luis Cantarero, Severino Da Dalt, Jezabel Garcia, Iker García-Ferrero, Ali Hashemi, Muhammad Ibrahim, Rakesh Nara, Mikail Okyay, Iñigo Pikabea, Avyav Kumar Singh, Antonio Tiene</p>
+          <p>How data, training, and evaluation fit into one system where every output carries a record of how it was made. It comes with an <a href="https://multiversecomputing.com/model-factory/demo">interactive demo ↗</a> on simulated data.</p>
+        </div>
+      </li>
+      <li>
+        <p class="when"><time datetime="2026-08-25">2026-08-25</time></p>
+        <div>
+          <h3><a href="https://huggingface.co/blog/MultiverseComputingCAI/quantization-aware-healing">Quantization-Aware Healing: a compressed, <span class="nb">4-bit</span> model that outperforms its full-precision original</a></h3>
+          <p class="note">Hugging Face · with Antonio Tiene, Iker García-Ferrero, Ali Hashemi</p>
+          <p>Companion to the <a href="publications.html#qah-2026">QAH preprint</a>: distilling a 4-bit student directly from the uncompressed teacher. The comparison is against the recovered 60B BF16 checkpoint.</p>
+        </div>
+      </li>
+      <li>
+        <p class="when"><time datetime="2026-08-10">2026-08-10</time></p>
+        <div>
+          <h3><a href="https://huggingface.co/blog/MultiverseComputingCAI/efficient-knowledge-distillation">Making Knowledge Distillation Cheap Enough to Run at Scale</a></h3>
+          <p class="note">Hugging Face · with Antonio Tiene, Iker García-Ferrero, Ali Hashemi</p>
+          <p>Companion to the <a href="publications.html#kd-2026">distillation preprint</a>: offline top-K logits and a chunked KL loss, with memory and throughput measurements.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>Bakbergen Ryskulov · Spain</p>
+      <p class="links"><a href="mailto:bakbergen3@gmail.com">bakbergen3@gmail.com</a>&nbsp;· <a href="https://scholar.google.com/citations?user=bgal_jIAAAAJ">Google Scholar</a>&nbsp;· <a href="https://github.com/bryskulov">GitHub</a>&nbsp;· <a href="https://www.linkedin.com/in/bryskulov/">LinkedIn</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

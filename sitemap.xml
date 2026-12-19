@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The host is a placeholder for GitHub Pages. If the site is served elsewhere, replace
+     https://bryskulov.github.io/ here, in robots.txt and in the <head> of the four pages. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://bryskulov.github.io/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://bryskulov.github.io/work.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://bryskulov.github.io/writing.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://bryskulov.github.io/publications.html</loc><lastmod>2026-12-19</lastmod></url>
+</urlset>

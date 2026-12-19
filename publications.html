@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preprints &amp; Talks · Bakbergen Ryskulov</title>
+  <meta name="description" content="Preprints and talks by Bakbergen Ryskulov: Quantization-Aware Healing, efficient knowledge distillation for LLMs, and energy scaling laws for local LLMs.">
+  <meta name="author" content="Bakbergen Ryskulov">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://bryskulov.github.io/publications.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bakbergen Ryskulov">
+  <meta property="og:title" content="Preprints &amp; Talks · Bakbergen Ryskulov">
+  <meta property="og:description" content="Preprints and talks by Bakbergen Ryskulov: Quantization-Aware Healing, efficient knowledge distillation for LLMs, and energy scaling laws for local LLMs.">
+  <meta property="og:url" content="https://bryskulov.github.io/publications.html">
+  <meta property="og:image" content="https://bryskulov.github.io/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bakbergen Ryskulov, Research Lead at Multiverse Computing">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <!-- Light by default; apply a saved "dark" choice before the first paint. -->
+  <script>try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=JetBrains+Mono&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <nav aria-label="Primary">
+    <a class="brand" href="index.html">Bakbergen Ryskulov</a>
+    <div class="menu">
+      <a href="index.html">About</a>
+      <a href="work.html">Work</a>
+      <a href="writing.html">Writing</a>
+      <a href="publications.html" aria-current="page">Preprints</a>
+    </div>
+    <button id="theme" type="button" hidden>Dark</button>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <header class="page-head">
+    <h1>Preprints &amp; Talks</h1>
+    <p class="lede">Selected arXiv preprints and talks. The same list is on <a href="https://scholar.google.com/citations?user=bgal_jIAAAAJ">Google Scholar ↗</a>.</p>
+  </header>
+
+  <section class="sec" aria-labelledby="preprints">
+    <div class="sec-head">
+      <h2 id="preprints">Preprints</h2>
+    </div>
+    <ul class="rows" id="papers">
+      <li id="qah-2026">
+        <p class="when"><time datetime="2026-08">2026</time> <span>Preprint</span></p>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2608.20953">Quantization-Aware Healing: A Practical Recipe for Recovering Compressed, <span class="nb">4-Bit</span> LLMs</a></h3>
+          <p class="authors"><strong>Bakbergen Ryskulov</strong>, Iker García-Ferrero, David Montero, David Jansen, Ali Hashemi, Jezabel R. Garcia, Antonio Tiene, Román Orús</p>
+          <p class="authors"><span class="id">arXiv:2608.20953</span></p>
+          <p>We distilled a 4-bit GPT-OSS student from the original teacher. In single runs, the 60B student scored higher than the recovered 60B BF16 checkpoint on seven of nine tasks and lower on two. We did not estimate variation across seeds. In a separate 9B experiment, QAH stayed near its peak through 1,200 steps while hard-label QAT deteriorated after step 700. The released HyperNova model received additional training.</p>
+          <p class="links"><a href="https://arxiv.org/abs/2608.20953">arXiv ↗</a>&nbsp;· <a href="https://arxiv.org/pdf/2608.20953">PDF ↗</a>&nbsp;· <a href="https://huggingface.co/blog/MultiverseComputingCAI/quantization-aware-healing">Blog ↗</a>&nbsp;· <a href="https://huggingface.co/MultiverseComputingCAI/Hypernova-60B-2605">Model ↗</a></p>
+          <details>
+            <summary>Benchmark table</summary>
+            <div class="scroll" tabindex="0" role="region" aria-label="QAH benchmark results">
+              <table>
+                <thead><tr><th scope="col">Benchmark</th><th scope="col">120B teacher</th><th scope="col">60B BF16</th><th scope="col">60B MXFP4 (QAH)</th><th scope="col">QAH − BF16</th></tr></thead>
+                <tbody>
+                <tr><th scope="row">AA-LCR</th><td>50.0</td><td>35.3</td><td>42.7</td><td>+7.4</td></tr>
+                <tr><th scope="row">AIME 2025</th><td>80.0</td><td>70.7</td><td>76.3</td><td>+5.6</td></tr>
+                <tr><th scope="row">Aider</th><td>45.3</td><td>38.2</td><td>40.9</td><td>+2.7</td></tr>
+                <tr><th scope="row">τ²-bench</th><td>68.4</td><td>59.4</td><td>61.7</td><td>+2.3</td></tr>
+                <tr><th scope="row">GPQA Diamond</th><td>69.0</td><td>65.7</td><td>67.4</td><td>+1.7</td></tr>
+                <tr><th scope="row">IFBench</th><td>63.3</td><td>58.4</td><td>59.9</td><td>+1.5</td></tr>
+                <tr><th scope="row">LiveCodeBench</th><td>66.0</td><td>65.5</td><td>66.5</td><td>+1.0</td></tr>
+                <tr><th scope="row">MMLU-Pro</th><td>78.0</td><td>74.0</td><td>73.8</td><td>−0.2</td></tr>
+                <tr><th scope="row">SciCode</th><td>37.5</td><td>35.6</td><td>34.2</td><td>−1.4</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">From the paper: single runs. We did not estimate variation across seeds. The teacher is evaluated in MXFP4; the BF16 column is the recovered 60B checkpoint that QAH starts from. The released HyperNova-60B received additional training, so the numbers on its model card differ from this table.</p>
+          </details>
+          <details>
+            <summary>BibTeX</summary>
+            <div class="bib">
+              <button class="copy" type="button" hidden>[Copy]</button><span role="status" aria-live="polite"></span>
+<pre><code id="bib-qah">@misc{ryskulov2026quantizationawarehealing,
+  title={Quantization-Aware Healing: A Practical Recipe for Recovering Compressed, 4-Bit LLMs},
+  author={Bakbergen Ryskulov and Iker Garc{\'i}a-Ferrero and David Montero and David Jansen and Ali Hashemi and Jezabel R. Garcia and Antonio Tiene and Rom{\'a}n Or{\'u}s},
+  year={2026},
+  eprint={2608.20953},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  url={https://arxiv.org/abs/2608.20953}
+}</code></pre>
+            </div>
+          </details>
+        </div>
+      </li>
+
+      <li id="kd-2026">
+        <p class="when"><time datetime="2026-08">2026</time> <span>Preprint</span></p>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2608.03796">Efficient Knowledge Distillation for LLMs: Offline Top-K Logits and a Fused Chunked KL Loss</a></h3>
+          <p class="authors"><strong>Bakbergen Ryskulov</strong>, Iker García-Ferrero, David Montero, David Jansen, Ali Hashemi, Jezabel R. Garcia, Antonio Tiene, Román Orús</p>
+          <p class="authors"><span class="id">arXiv:2608.03796</span></p>
+          <p>Caching the teacher's top-K logits takes the teacher out of the training loop, and a chunked KL loss bounds the vocabulary-sized logit buffer by chunk length rather than full sequence length. At 8K tokens on one H200, forward chunking gave us the fastest steps, while fusing the output projection with the loss used the least memory. Recomputing logits in the backward pass let us fit 32K tokens on that GPU with a 3.2B student.</p>
+          <p class="links"><a href="https://arxiv.org/abs/2608.03796">arXiv ↗</a>&nbsp;· <a href="https://arxiv.org/pdf/2608.03796">PDF ↗</a>&nbsp;· <a href="https://huggingface.co/blog/MultiverseComputingCAI/efficient-knowledge-distillation">Blog ↗</a>&nbsp;· <a href="https://github.com/CompactifAI/Full-Chunked-KL-Loss">Code ↗</a></p>
+          <details>
+            <summary>Benchmark table</summary>
+            <div class="scroll" tabindex="0" role="region" aria-label="Distillation at 8K context on a single H200">
+              <table>
+                <thead><tr><th scope="col">Method</th><th scope="col">Peak memory</th><th scope="col">Iteration time</th><th scope="col">Throughput</th></tr></thead>
+                <tbody>
+                <tr><th scope="row">Online distillation</th><td>102.8 GB</td><td>25.9 s</td><td>237 TFLOP/s</td></tr>
+                <tr><th scope="row">Offline, dense KL</th><td>78.3 GB</td><td>18.5 s</td><td>331 TFLOP/s</td></tr>
+                <tr><th scope="row">Offline, forward-chunked KL</th><td>61.8 GB</td><td>18.4 s</td><td>335 TFLOP/s</td></tr>
+                <tr><th scope="row">Offline, fused chunked KL</th><td>58.3 GB</td><td>20.2 s</td><td>304 TFLOP/s</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">8K context on a single H200. Teacher Llama 3.1 8B Instruct, student of about 3.2B parameters. From the paper and its Hugging Face write-up.</p>
+          </details>
+          <details>
+            <summary>BibTeX</summary>
+            <div class="bib">
+              <button class="copy" type="button" hidden>[Copy]</button><span role="status" aria-live="polite"></span>
+<pre><code id="bib-kd">@misc{ryskulov2026efficientknowledgedistillationllms,
+  title={Efficient Knowledge Distillation for LLMs: Offline Top-K Logits and a Fused Chunked KL Loss},
+  author={Bakbergen Ryskulov and Iker Garc{\'i}a-Ferrero and David Montero and David Jansen and Ali Hashemi and Jezabel R. Garcia and Antonio Tiene and Rom{\'a}n Or{\'u}s},
+  year={2026},
+  eprint={2608.03796},
+  archivePrefix={arXiv},
+  primaryClass={cs.CL},
+  url={https://arxiv.org/abs/2608.03796}
+}</code></pre>
+            </div>
+          </details>
+        </div>
+      </li>
+
+      <li id="energy-2025">
+        <p class="when"><time datetime="2025-12">2025</time> <span>Preprint</span></p>
+        <div>
+          <h3><a href="https://arxiv.org/abs/2512.16531">Scaling Laws for Energy Efficiency of Local LLMs</a></h3>
+          <p class="authors">Ander Alvarez, Alessandro Genuardi, Nilotpal Sinha, Antonio Tiene, Mikail Okyay, <strong>Bakbergen Ryskulov</strong>, David Montero, Samuel Mugel, Román Orús</p>
+          <p class="authors"><span class="id">arXiv:2512.16531</span></p>
+          <p>CPU-only measurements of local language and vision-language models on a MacBook Pro M2 and a Raspberry Pi 5. Compute grows roughly linearly with token length, vision-language models show a resolution knee, and compression lowers processor and memory use by up to 71.9% and energy by up to 62%.</p>
+          <p class="links"><a href="https://arxiv.org/abs/2512.16531">arXiv ↗</a>&nbsp;· <a href="https://arxiv.org/pdf/2512.16531">PDF ↗</a></p>
+          <details>
+            <summary>BibTeX</summary>
+            <div class="bib">
+              <button class="copy" type="button" hidden>[Copy]</button><span role="status" aria-live="polite"></span>
+<pre><code id="bib-energy">@misc{alvarez2025scalinglawsenergy,
+  title={Scaling Laws for Energy Efficiency of Local LLMs},
+  author={Ander Alvarez and Alessandro Genuardi and Nilotpal Sinha and Antonio Tiene and Mikail Okyay and Bakbergen Ryskulov and David Montero and Samuel Mugel and Rom{\'a}n Or{\'u}s},
+  year={2025},
+  eprint={2512.16531},
+  archivePrefix={arXiv},
+  primaryClass={cs.AI},
+  url={https://arxiv.org/abs/2512.16531}
+}</code></pre>
+            </div>
+          </details>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="talks">
+    <div class="sec-head">
+      <h2 id="talks">Talks &amp; Workshops</h2>
+    </div>
+    <ul class="rows" id="talk-list">
+      <li>
+        <p class="when"><span>Talk</span></p>
+        <div>
+          <h3>Speaker, LLM Post-Training Workshops (Berlin)</h3>
+        </div>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>Bakbergen Ryskulov · Spain</p>
+      <p class="links"><a href="mailto:bakbergen3@gmail.com">bakbergen3@gmail.com</a>&nbsp;· <a href="https://scholar.google.com/citations?user=bgal_jIAAAAJ">Google Scholar</a>&nbsp;· <a href="https://github.com/bryskulov">GitHub</a>&nbsp;· <a href="https://www.linkedin.com/in/bryskulov/">LinkedIn</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

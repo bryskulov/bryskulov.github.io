@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work · Bakbergen Ryskulov</title>
+  <meta name="description" content="Public work with colleagues at Multiverse Computing: the multilingual foundation model and the model factory, efficient distillation, HyperNova-60B and Quantization-Aware Healing, evaluation and Ash, and upstream issues.">
+  <meta name="author" content="Bakbergen Ryskulov">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://bryskulov.github.io/work.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bakbergen Ryskulov">
+  <meta property="og:title" content="Work · Bakbergen Ryskulov">
+  <meta property="og:description" content="Public work with colleagues at Multiverse Computing: the multilingual foundation model and the model factory, efficient distillation, HyperNova-60B and Quantization-Aware Healing, evaluation and Ash, and upstream issues.">
+  <meta property="og:url" content="https://bryskulov.github.io/work.html">
+  <meta property="og:image" content="https://bryskulov.github.io/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bakbergen Ryskulov, Research Lead at Multiverse Computing">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <!-- Light by default; apply a saved "dark" choice before the first paint. -->
+  <script>try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=JetBrains+Mono&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <nav aria-label="Primary">
+    <a class="brand" href="index.html">Bakbergen Ryskulov</a>
+    <div class="menu">
+      <a href="index.html">About</a>
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="writing.html">Writing</a>
+      <a href="publications.html">Preprints</a>
+    </div>
+    <button id="theme" type="button" hidden>Dark</button>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <header class="page-head">
+    <h1>Work</h1>
+  </header>
+
+  <section class="sec" id="model-factory" aria-labelledby="model-factory-h">
+    <div class="sec-head">
+      <h2 id="model-factory-h">Multilingual Foundation Model &amp; Model Factory</h2>
+    </div>
+    <dl class="rows">
+      <div>
+        <dt class="when"><time datetime="2026">2026</time> <span>Foundation Models</span></dt>
+        <dd>
+          <p>Multiverse's multilingual foundation model program covers the path from raw text to an evaluated model: multilingual model adaptation and tokenization, continued pretraining at 256K-token context, synthetic data generation, supervised fine-tuning (SFT), post-training, and automated evaluation.</p>
+          <p>The model factory connects data curation, distributed training, and automated evaluation in one system, so that a training step can be traced back to the documents it saw. We compile mixtures by reference, so changing the recipe doesn't require copying the underlying tokens. The figures below are the ones the public article gives for this program.</p>
+        </dd>
+      </div>
+      <div>
+        <dt class="when"><span>Pretraining data</span></dt>
+        <dd><p>238 pretraining datasets, about 18 trillion tokens in 80 natural and 11 programming languages. Near-duplicate removal ran across roughly 9 billion documents in about 26 hours on 4 GPUs, and a three-trillion-token mixture from 160 sources compiled in about 13 minutes.</p></dd>
+      </div>
+      <div>
+        <dt class="when"><span>Synthetic data &amp; SFT</span></dt>
+        <dd><p>More than 1,690 fine-tuning datasets for supervised fine-tuning, 1,196 of them generated in-house.</p></dd>
+      </div>
+      <div>
+        <dt class="when"><span>Training</span></dt>
+        <dd><p>More than 250 training jobs, with continued pretraining on sequences packed to 256K tokens.</p></dd>
+      </div>
+      <div>
+        <dt class="when"><span>Evaluation</span></dt>
+        <dd><p>A suite of over 100 benchmarks, launched automatically, produced more than 2,200 evaluation results in five weeks. The pipeline reproduced all 14 scores of a recent open-weight model card within the 95% confidence interval.</p></dd>
+      </div>
+      <div>
+        <dt class="when"><span>Focus</span></dt>
+        <dd><p>I coordinated the data, training, and evaluation work across the program. I designed the interfaces between data, training, and evaluation that let us trace a training step back to its documents. I also designed the evaluation loop and helped write the article.</p></dd>
+      </div>
+      <div>
+        <dt class="when"><span>Article co-authors</span></dt>
+        <dd><p class="note">Diogo Andrade, Jose Luis Cantarero, Severino Da Dalt, Jezabel Garcia, Iker García-Ferrero, Ali Hashemi, Muhammad Ibrahim, Rakesh Nara, Mikail Okyay, Iñigo Pikabea, Avyav Kumar Singh, Antonio Tiene</p></dd>
+      </div>
+      <div>
+        <dt class="when"><span>Links</span></dt>
+        <dd><p class="links"><a href="https://multiversecomputing.com/model-factory">Article ↗</a>&nbsp;· <a href="https://multiversecomputing.com/model-factory/demo">Interactive demo ↗</a></p></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="sec" id="distillation" aria-labelledby="distillation-h">
+    <div class="sec-head">
+      <h2 id="distillation-h">Offline Top-K Distillation &amp; Fused Chunked KL</h2>
+    </div>
+    <dl class="rows">
+      <div>
+        <dt class="when"><time datetime="2026">2026</time> <span>Systems</span></dt>
+        <dd>
+          <p>A compressed model is usually recovered through distillation, and that step is expensive. Two changes made it cheaper for us. The teacher's top-K logits are cached once and the student trains against the cache, which takes the teacher out of the training loop. A chunked KL loss then bounds the vocabulary-sized logit buffer by chunk length rather than full sequence length.</p>
+          <p>At 8K tokens on one H200, with a student of about 3.2B parameters, a step took 25.9 s with online distillation and 18.5 s offline with dense KL. Forward chunking was fastest at 18.4 s, 41% more throughput than online. Fusing the output projection with the loss recomputes logits in the backward pass: it was slower at 20.2 s but used the least memory, 58.3 GB.</p>
+          <p>At 32K tokens, that recomputation let us fit the same 3.2B student on one H200. In a separate GPT-OSS-20B run at 32K, we moved the job from four nodes to one (8 H200s per node) and step time fell from 57.0 to 12.23 s; parallelism and communication changed along with the loss.</p>
+          <p>In an isolated output-head benchmark at 256K tokens, peak memory per GPU fell from 134.2 GiB with forward chunking to 11.6 GiB with full chunking; dense KL ran out of memory at 64K.</p>
+        </dd>
+      </div>
+      <div>
+        <dt class="when"><span>Focus</span></dt>
+        <dd><p>I wrote the teacher cache and ran the profiling study, and co-developed the chunked KL loss with colleagues. Iker García-Ferrero contributed the public implementation.</p></dd>
+      </div>
+      <div>
+        <dt class="when"><span>Paper co-authors</span></dt>
+        <dd><p class="note">Iker García-Ferrero, David Montero, David Jansen, Ali Hashemi, Jezabel R. Garcia, Antonio Tiene, Román Orús</p></dd>
+      </div>
+      <div>
+        <dt class="when"><span>Links</span></dt>
+        <dd><p class="links"><a href="publications.html#kd-2026">Paper →</a>&nbsp;· <a href="https://github.com/CompactifAI/Full-Chunked-KL-Loss">Code ↗</a>&nbsp;· <a href="https://huggingface.co/blog/MultiverseComputingCAI/efficient-knowledge-distillation">HF post ↗</a></p></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="sec" id="hypernova" aria-labelledby="hypernova-h">
+    <div class="sec-head">
+      <h2 id="hypernova-h">HyperNova-60B &amp; Quantization-Aware Healing</h2>
+    </div>
+    <dl class="rows">
+      <div>
+        <dt class="when"><time datetime="2026">2026</time> <span>Post-Training</span></dt>
+        <dd>
+          <p>HyperNova-60B is an open-weight mixture-of-experts model, compressed from GPT-OSS-120B to about half the parameters and stored in 4-bit MXFP4. A model compressed this far needs a recovery stage before it is usable. Quantization-Aware Healing (QAH) distills the 4-bit student directly from the original, uncompressed teacher, instead of training it on hard labels.</p>
+          <p>In single runs, the 60B MXFP4 student scored higher than the recovered 60B BF16 checkpoint on seven of nine tasks and lower on two. We did not estimate variation across seeds. The released HyperNova model received additional training, so the numbers on its model card differ from the paper's.</p>
+          <p>In a separate 9B experiment, QAH stayed near its peak through 1,200 steps, while hard-label quantization-aware training (QAT) deteriorated after step 700.</p>
+          <p>Across 11 configurations of 120B QAT, the best FSDP2 and ZeRO-3 runs differed by 8.6 GPQA Diamond points; several training settings varied with the backend.</p>
+        </dd>
+      </div>
+      <div>
+        <dt class="when"><span>Focus</span></dt>
+        <dd><p>I wrote the QAH trainer and ran the multi-node distillation and MXFP4 training with the CompactifAI research team.</p></dd>
+      </div>
+      <div>
+        <dt class="when"><span>Paper co-authors</span></dt>
+        <dd><p class="note">Iker García-Ferrero, David Montero, David Jansen, Ali Hashemi, Jezabel R. Garcia, Antonio Tiene, Román Orús</p></dd>
+      </div>
+      <div>
+        <dt class="when"><span>Links</span></dt>
+        <dd><p class="links"><a href="publications.html#qah-2026">Paper →</a>&nbsp;· <a href="https://huggingface.co/MultiverseComputingCAI/Hypernova-60B-2605">HyperNova-60B-2605 ↗</a>&nbsp;· <a href="https://huggingface.co/blog/MultiverseComputingCAI/quantization-aware-healing">HF post ↗</a></p></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="sec" id="ash" aria-labelledby="ash-h">
+    <div class="sec-head">
+      <h2 id="ash-h">Evaluation &amp; Physical AI (Ash)</h2>
+    </div>
+    <dl class="rows">
+      <div>
+        <dt class="when"><time datetime="2026">2026</time> <span>Physical AI</span></dt>
+        <dd>
+          <p>Ash is our first model family for robotics, and the effort is still early. It is a pair of compact vision-language-action models, Ash-Droid (1.51B parameters) and Ash-Libero (1.46B), both derived from π0.5 (3.62B) and meant to run on edge hardware with no connectivity.</p>
+          <p>In our tests, Ash-Droid averaged 30.8% success across nine simulated MolmoSpaces tasks; on an 8 GB Jetson Orin Nano Super, median TensorRT latency was 230 ms per action chunk. The team also demonstrated a fine-tuned model on two SO-101 tasks learned in simulation.</p>
+        </dd>
+      </div>
+      <div>
+        <dt class="when"><span>Focus</span></dt>
+        <dd><p>I helped plan our robotics work and built simulation evaluation tools for MolmoSpaces and LIBERO-PRO. My colleagues trained and compressed the Ash models. The evaluation loop for our language models is described under <a href="#model-factory">Model Factory</a>.</p></dd>
+      </div>
+      <div>
+        <dt class="when"><span>Post co-authors</span></dt>
+        <dd><p class="note">Antonio Tiene, Ander Alvarez Sanz, Alessandro Genuardi, Oliver Wirjadi</p></dd>
+      </div>
+      <div>
+        <dt class="when"><span>Links</span></dt>
+        <dd><p class="links"><a href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model">Ash post ↗</a>&nbsp;· <a href="https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm">Robot arm post ↗</a>&nbsp;· <a href="https://multiversecomputing.com/news/ash-the-best-model-in-the-world-for-running-robotics-ai-with-no-connectivity">Release note ↗</a></p></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="sec" id="upstream" aria-labelledby="upstream-h">
+    <div class="sec-head">
+      <h2 id="upstream-h">Issues filed with NVIDIA NeMo</h2>
+    </div>
+    <dl class="rows">
+      <div>
+        <dt class="when"><time datetime="2025">2025 – 2026</time> <span>Open source</span></dt>
+        <dd>
+          <p>While moving mixture-of-experts distillation workflows onto NVIDIA's open-source training stack, I filed eight issues upstream. They cover the GPT-OSS distillation layers, loading of teacher and output-layer weights, a Transformer Engine CUDA error at TP=1, MXFP4 quantization of GPT-OSS, and on-policy distillation creating optimizer state for the teacher.</p>
+        </dd>
+      </div>
+      <div>
+        <dt class="when"><span>Megatron-Bridge</span></dt>
+        <dd>
+          <ul class="issues">
+            <li><span>#1418</span> <a href="https://github.com/NVIDIA-NeMo/Megatron-Bridge/issues/1418">Transformer Engine CUDA Error with TP=1</a> <time datetime="2025-11-19">2025-11-19</time></li>
+            <li><span>#1419</span> <a href="https://github.com/NVIDIA-NeMo/Megatron-Bridge/issues/1419">load_weight=True does not load output_layer weights</a> <time datetime="2025-11-19">2025-11-19</time></li>
+            <li><span>#1420</span> <a href="https://github.com/NVIDIA-NeMo/Megatron-Bridge/issues/1420">load_weights=True doesn't load all weights</a> <time datetime="2025-11-19">2025-11-19</time></li>
+            <li><span>#1422</span> <a href="https://github.com/NVIDIA-NeMo/Megatron-Bridge/issues/1422">Teacher model weights loading</a> <time datetime="2025-11-19">2025-11-19</time></li>
+            <li><span>#1423</span> <a href="https://github.com/NVIDIA-NeMo/Megatron-Bridge/issues/1423">GPT OSS distillation model layers</a> <time datetime="2025-11-19">2025-11-19</time></li>
+            <li><span>#1424</span> <a href="https://github.com/NVIDIA-NeMo/Megatron-Bridge/issues/1424">Improvement of recipes</a> <time datetime="2025-11-19">2025-11-19</time></li>
+            <li><span>#2392</span> <a href="https://github.com/NVIDIA-NeMo/Megatron-Bridge/issues/2392">Quantization fails with GPT-OSS model</a> <time datetime="2026-02-16">2026-02-16</time></li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt class="when"><span>NeMo-RL</span></dt>
+        <dd>
+          <ul class="issues">
+            <li><span>#2737</span> <a href="https://github.com/NVIDIA-NeMo/RL/issues/2737">On policy distillation initializes optimizer states for teacher</a> <time datetime="2026-06-08">2026-06-08</time></li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt class="when"><span>Status</span></dt>
+        <dd><p class="note">Six of the eight are closed as of December 2026. Thanks to the NVIDIA NeMo maintainers who picked them up.</p></dd>
+      </div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>Bakbergen Ryskulov · Spain</p>
+      <p class="links"><a href="mailto:bakbergen3@gmail.com">bakbergen3@gmail.com</a>&nbsp;· <a href="https://scholar.google.com/citations?user=bgal_jIAAAAJ">Google Scholar</a>&nbsp;· <a href="https://github.com/bryskulov">GitHub</a>&nbsp;· <a href="https://www.linkedin.com/in/bryskulov/">LinkedIn</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
